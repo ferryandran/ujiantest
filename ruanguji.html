@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RuangUji — Ujian Harian</title>
+
+  <link rel="stylesheet" href="ruanguji.css">
+</head>
+<body>
+<div class="screen-frame" aria-hidden="true"></div>
+<header class="top">
+  <div class="brand"><b>R</b>ruanguji<small>Ujian harian, lebih teratur</small></div>
+  <div class="live"><i></i>Siap mengikuti ujian</div>
+</header>
+<main class="wrap">
+  <div class="heading">
+    <div><div class="eyebrow">Portal siswa</div><h1>Ujian Harian</h1><p>Kerjakan dengan tenang. Jawaban tersimpan otomatis.</p></div>
+    <div class="tag" id="classTag">MATEMATIKA · KELAS X</div>
+  </div>
+  <section class="card login" id="login">
+    <div class="eyebrow">Sebelum mulai</div>
+    <h2>Masuk ke Ujian</h2>
+    <p>Isi nama dan nomor absen untuk memulai ujian.</p>
+    <form id="loginForm">
+      <label for="studentName">Nama lengkap</label>
+      <input id="studentName" name="studentName" type="text" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+      <label for="studentNumber">Nomor absen</label>
+      <input id="studentNumber" name="studentNumber" type="number" min="1" step="1" placeholder="Contoh: 12" required>
+      <button class="btn primary" type="submit">Mulai ujian →</button>
+      <p id="loginStatus" class="login-status" role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <div class="layout hide" id="quiz">
+    <section class="card exam">
+      <div class="examhead"><div><h2 id="examTitle">Persamaan Linear</h2><p><span id="examQuestionCount">5</span> soal pilihan ganda · Waktu 10 menit · <span id="examDate"></span></p></div><div class="timer" id="timer">10:00</div></div>
+      <div class="progress-info"><span>Progres jawaban</span><strong id="answeredCount">0 dari 0 soal</strong></div>
+      <div class="progress"><span id="progress"></span></div>
+      <div id="question"></div>
+      <div class="actions"><button class="btn quiet" id="prev">← Sebelumnya</button><button class="btn primary" id="next">Selanjutnya →</button></div>
+    </section>
+    <aside class="card side">
+      <h3>Ringkasan ujian</h3>
+      <div class="student"><div class="avatar" id="avatar">S</div><div><b id="studentDisplay">Siswa</b><small>Absen <span id="numberDisplay">—</span></small></div></div>
+      <div class="label">NAVIGASI SOAL</div><div class="numbers" id="numbers"></div>
+      <div class="legend"><span><i></i>Dibuka</span><span><i></i>Dijawab</span><span><i></i>Belum</span></div>
+      <div class="notice">💡 Periksa kembali jawaban sebelum dikumpulkan.<br><br>Pindah tab tercatat: <strong id="focus">0 kali</strong></div>
+    </aside>
+  </div>
+  <section class="card result hide" id="result"><div class="resulticon">✓</div><h2>Ujian selesai!</h2><p>Jawabanmu sudah dikumpulkan.</p><div class="score" id="score"></div><p id="note"></p><p id="studentResult"></p><a class="btn primary result-link" id="resultLink" href="admin.html">Kirim hasil ke admin</a><button class="btn quiet hide" id="retrySubmit" type="button">Coba simpan lagi</button></section>
+  <div class="foot">RuangUji · Prototipe aplikasi ujian harian · <a href="admin.html">Panel admin</a></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="ruanguji.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

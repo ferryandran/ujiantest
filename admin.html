@@ -1,0 +1,74 @@
+﻿<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Panel Admin — RuangUji</title>
+  <link rel="stylesheet" href="ruanguji.css">
+</head>
+<body>
+  <div class="screen-frame" aria-hidden="true"></div>
+  <header class="top">
+    <div class="brand"><b>R</b>ruanguji<small>Panel pengelolaan soal</small></div>
+    <a class="back-link" href="ruanguji.html">Kembali ke ujian</a>
+  </header>
+  <main class="wrap admin-wrap">
+    <section class="card login admin-login" id="adminLogin">
+      <div class="eyebrow">Akses terbatas</div>
+      <h2>Login Admin</h2>
+      <p>Masuk untuk mengelola bank soal.</p>
+      <form id="adminLoginForm">
+        <label for="adminUsername">Email admin</label>
+        <input id="adminUsername" type="email" autocomplete="username" required>
+        <label for="adminPassword">Password</label>
+        <input id="adminPassword" type="password" autocomplete="current-password" required>
+        <button class="btn primary" type="submit">Masuk ke panel →</button>
+      </form>
+      <div class="admin-status error" id="loginStatus" role="status"></div>
+    </section>
+    <div id="adminPanel" class="hide">
+    <div class="heading">
+      <div><div class="eyebrow">Admin</div><h1>Kelola bank soal</h1><p>Masukkan banyak soal sekaligus dengan format yang sama.</p></div>
+      <div class="tag" id="questionCount">5 soal aktif</div>
+    </div>
+    <section class="card admin-card settings-card">
+      <h2>Informasi ujian</h2>
+      <div class="settings-grid">
+        <div><label for="examNameInput">Nama ujian</label><input id="examNameInput" type="text" placeholder="Contoh: Ujian Harian Bab 1" required></div>
+        <div><label for="subjectInput">Mata pelajaran</label><input id="subjectInput" type="text" placeholder="Contoh: Matematika" required></div>
+        <div><label for="classInput">Kelas</label><input id="classInput" type="text" placeholder="Contoh: X-A" required></div>
+        <div><label for="dateInput">Tanggal ujian</label><input id="dateInput" type="date" required></div>
+      </div>
+      <button class="btn primary" id="saveSettings" type="button">Simpan informasi ujian</button>
+      <div class="admin-status" id="settingsStatus" role="status"></div>
+    </section>    <section class="card admin-card">
+      <label for="bulkQuestions">Daftar soal</label>
+      <p class="admin-help">Satu soal per baris. Pisahkan kolom dengan tanda <code>|</code>: pertanyaan | opsi A | opsi B | opsi C | opsi D | jawaban benar (A/B/C/D).</p>
+      <textarea id="bulkQuestions" spellcheck="false" placeholder="Jika 2x + 5 = 13, nilai x? | 3 | 4 | 5 | 9 | B&#10;Bentuk sederhana 3(x + 2)? | 3x + 2 | x + 6 | 3x + 6 | 5x | C"></textarea>
+      <div class="admin-actions">
+        <button class="btn primary" id="saveQuestions">Simpan semua soal</button>
+        <button class="btn quiet" id="loadQuestions">Muat soal yang tersimpan</button>
+        <button class="btn quiet" id="resetQuestions">Gunakan soal bawaan</button>
+      </div>
+      <div class="admin-status" id="adminStatus" role="status"></div>
+    </section>
+    <section class="card admin-card results-card">
+      <div class="results-head"><div><h2>Hasil ujian siswa</h2><p>Jawaban dan kunci bisa ditinjau untuk koreksi.</p></div><button class="btn quiet" id="exportResults">Unduh CSV</button></div>
+      <div class="table-wrap"><table><thead><tr><th>Nama siswa</th><th>Absen</th><th>Waktu</th><th>Nilai</th><th>Koreksi</th></tr></thead><tbody id="resultsBody"></tbody></table></div>
+      <div class="admin-status" id="resultsStatus" role="status"></div>
+    </section>    <div class="foot"><a href="ruanguji.html">Kembali ke halaman ujian</a></div>
+    </div>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
